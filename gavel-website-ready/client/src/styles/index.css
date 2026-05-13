@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html, body, #root { height: 100%; }
+
+body {
+  @apply bg-ink-950 text-ivory font-sans antialiased;
+  font-feature-settings: "ss01", "ss02", "cv11";
+  background-image:
+    radial-gradient(1200px 600px at 50% -10%, rgba(220,197,120,0.06), transparent 60%),
+    radial-gradient(800px 400px at 90% 110%, rgba(56, 84, 140, 0.12), transparent 60%),
+    linear-gradient(180deg, #07090d 0%, #0b0f15 100%);
+  background-attachment: fixed;
+}
+
+::selection { background: rgba(220,197,120,0.25); color: #fff; }
+
+.font-display { font-family: 'Cormorant Garamond', Georgia, serif; font-feature-settings: "lnum"; }
+
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(220,197,120,0.5), transparent);
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.005));
+  border: 1px solid rgba(220,197,120,0.08);
+  backdrop-filter: blur(10px);
+}
+
+.glass-strong {
+  background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.01));
+  border: 1px solid rgba(220,197,120,0.14);
+}
+
+.gold-text {
+  background: linear-gradient(180deg, #f3ead0 0%, #cbac4f 60%, #94732a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(220,197,120,0.12); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(220,197,120,0.22); }
+
+/* Focus rings */
+*:focus-visible {
+  outline: 1px solid rgba(220,197,120,0.55);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Inputs */
+.input-base {
+  @apply w-full bg-ink-900/70 border border-ink-700 rounded-md px-3.5 py-2.5 text-sm text-ivory placeholder:text-ink-300 transition-colors;
+}
+.input-base:focus { @apply border-champagne-400/60 outline-none; box-shadow: 0 0 0 3px rgba(220,197,120,0.08); }
+
+/* Shimmer for loading */
+.shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0.02) 25%, rgba(220,197,120,0.08) 50%, rgba(255,255,255,0.02) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2.4s linear infinite;
+}
